@@ -1,0 +1,26 @@
+{
+  "name": "@leash/soc-tools",
+  "version": "0.1.0",
+  "description": "Leash scope-locked SOC tools — host-agent integration plugin.",
+  "author": "Naquib Hatami",
+  "type": "module",
+  "license": "BUSL-1.1",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist", "openclaw.plugin.json", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.24-beta.2"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  }
+}

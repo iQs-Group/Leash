@@ -1,0 +1,55 @@
+{
+  // Sample OpenClaw config (JSON5) for the Leash demo.
+  // Copy the relevant blocks into ~/.openclaw/openclaw.json, or point
+  // OPENCLAW_CONFIG_PATH at this file. Verified key shapes against OpenClaw docs;
+  // confirm against your installed version (marked UNVERIFIED where docs were silent).
+
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace-leash",
+      skills: ["leash-soc-triage"],
+      // Run the agent inside an OpenShell sandbox.
+      sandbox: {
+        mode: "all",
+        backend: "openshell",
+        scope: "session",
+        workspaceAccess: "rw",
+      },
+    },
+    entries: {
+      "soc-analyst": {
+        workspace: "~/.openclaw/workspace-leash",
+        skills: ["leash-soc-triage"],
+      },
+    },
+  },
+
+  // Expose the Leash tools (optional tools must be explicitly allowed).
+  tools: {
+    allow: ["leash-soc-tools"],
+  },
+
+  plugins: {
+    entries: {
+      // The OpenShell sandbox backend plugin, pointed at the Leash policy.
+      openshell: {
+        enabled: true,
+        config: {
+          from: "openclaw",
+          mode: "remote",
+          // Path on the Gateway host to the Leash policy YAML.
+          policy: "./policies/leash-sandbox-policy.yaml",
+        },
+      },
+      // The Leash SOC tools plugin (install from local path or ClawHub).
+      "leash-soc-tools": {
+        enabled: true,
+        config: {
+          feedPath: "/agent/mock/alerts.jsonl",
+          queueDir: "/agent/review-queue",
+          threatIntelBase: "http://127.0.0.1:9000",
+        },
+      },
+    },
+  },
+}

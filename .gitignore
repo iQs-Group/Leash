@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!/.env.example
+review-queue/
+.leash-cursor.json
+.leash-audit.jsonl
+diagrams/**/*.svg
+diagrams/**/*.png
+!assets/*.svg
+.codex/
+*.tmp
+
+# Internal build artifacts — NOT part of the published repo
+BUILD-SPEC.md
+STATUS.md
+BUILD-METRICS.json
+
+# Proprietary engine — lives in the private repo only, never public
+packages/leash-core/

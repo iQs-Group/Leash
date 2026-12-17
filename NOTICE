@@ -1,0 +1,30 @@
+Leash — Scope-Lock Runtime for AI Agents
+Copyright (c) 2026 iQs Group. All rights reserved.
+Developer & Architect: Naquib Hatami.
+
+This software and its documentation (the "Licensed Work") are made available
+under the Business Source License 1.1 (BSL 1.1). See the LICENSE file for the
+full terms. In summary, you may read, modify, and make non-production use of the
+Licensed Work, subject to the Additional Use Grant; you may NOT offer it to third
+parties as a hosted/managed service or as a competing commercial product whose
+primary value is the Licensed Work's scope-enforcement, policy-generation, or
+audit functionality. On the Change Date, the Licensed Work converts to the
+Apache License, Version 2.0.
+
+Any use of the Licensed Work in violation of the BSL 1.1 automatically terminates
+your rights under that license for the current and all other versions.
+
+TRADEMARKS
+"Leash" (as applied to this scope-lock runtime for AI agents) and the Leash
+wordmark and logo are trademarks of iQs Group. The BSL 1.1 does not grant any
+right to use these marks. See TRADEMARKS.md.
+
+THIRD-PARTY PLATFORMS
+Leash integrates with independent third-party agent-runtime and sandbox
+platforms that are the property of their respective owners. Their names, where
+they appear, identify integration points only and imply no endorsement,
+affiliation, or transfer of rights.
+
+PROVENANCE
+Original authorship and timeline are evidenced by this repository's commit
+history. For licensing inquiries or to report a violation, contact the Licensor.

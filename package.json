@@ -1,0 +1,24 @@
+{
+  "name": "leash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leash — scope-lock runtime for AI agents. Compile a scope declaration into a least-privilege sandbox policy, run your agent inside it, and prove every out-of-scope action was denied.",
+  "author": "Naquib Hatami",
+  "license": "BUSL-1.1",
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "eslint . --ext .ts",
+    "demo:ti": "node mock/threat-intel.mjs",
+    "metrics": "node scripts/metrics.mjs",
+    "diagrams": "node scripts/render-diagrams.mjs"
+  }
+}

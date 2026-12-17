@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Leash — Scope-Lock Runtime for AI Agents">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#bg)"/>
+
+  <!-- subtle grid -->
+  <g stroke="#1e2a44" stroke-width="1" opacity="0.6">
+    <path d="M0 125 H1200 M0 250 H1200 M0 375 H1200"/>
+    <path d="M300 0 V500 M600 0 V500 M900 0 V500"/>
+  </g>
+
+  <!-- leash + lock motif -->
+  <g transform="translate(150,250)" filter="url(#glow)">
+    <circle r="78" fill="none" stroke="#2563EB" stroke-width="6"/>
+    <!-- lock body -->
+    <rect x="-34" y="-6" width="68" height="54" rx="10" fill="#8B5CF6"/>
+    <!-- shackle -->
+    <path d="M-20 -6 V-26 a20 20 0 0 1 40 0 V-6" fill="none" stroke="#0EA5E9" stroke-width="8"/>
+    <!-- keyhole -->
+    <circle cx="0" cy="16" r="7" fill="#0F172A"/>
+    <rect x="-3" y="16" width="6" height="18" fill="#0F172A"/>
+    <!-- leash cord looping out -->
+    <path d="M60 40 C150 90, 150 -40, 240 10" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="240" cy="10" r="9" fill="#16A34A"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="470" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="150" font-weight="800" fill="url(#word)" letter-spacing="-4">Leash</text>
+  <text x="474" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#E2E8F0">Scope-Lock Runtime for AI Agents</text>
+  <text x="474" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#64748B">Keep your AI agent on a short leash — least privilege by default.</text>
+
+  <!-- allow / deny chips -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">
+    <rect x="474" y="372" width="196" height="44" rx="22" fill="#16A34A"/>
+    <text x="500" y="401" fill="#ffffff">ALLOW · in scope</text>
+    <rect x="686" y="372" width="196" height="44" rx="22" fill="#DC2626"/>
+    <text x="712" y="401" fill="#ffffff">DENY · out of scope</text>
+  </g>
+
+  <!-- built-on line -->
+  <text x="474" y="452" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#94A3B8">Policy-enforced sandbox · default-deny egress · audited with OCSF</text>
+  <text x="474" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#64748B">Developer &amp; Architect: Naquib Hatami</text>
+</svg>

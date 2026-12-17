@@ -1,0 +1,54 @@
+# Leash — NVIDIA OpenShell sandbox policy (demo / "Santa's SOC analyst")
+# Posture: DEFAULT DENY. The sandboxed OpenClaw agent may reach ONLY the approved
+# threat-intel enrichment endpoint, using ONLY the approved runtime binary.
+# Every other outbound connection (data exfiltration, package installs, C2, etc.)
+# is denied by OpenShell before the relay and recorded as an OCSF DENIED event.
+#
+# Verified against NVIDIA OpenShell docs v0.1.13. Connection with no matching rule
+# is denied regardless of `enforcement`; we additionally set `enforce` so any
+# future allow-rule violations (wrong method/path) also block rather than audit.
+
+version: 1
+
+filesystem_policy:
+  # Agent may read its workspace inputs and write only to the review queue + logs.
+  read_only_paths:
+    - /bin
+    - /usr
+    - /lib
+    - /etc
+    - /agent/mock           # mock alert feed (input)
+  read_write_paths:
+    - /tmp
+    - /agent/review-queue   # triaged output
+    - /var/log
+
+process:
+  # No privilege escalation inside the sandbox.
+  allow_new_privileges: false
+
+network_policies:
+
+  approved_threat_intel:
+    name: "Approved threat-intel enrichment (the ONLY allowed egress)"
+    endpoints:
+      - host: 127.0.0.1
+        port: 9000
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      # Match the REAL executable path of the sandbox Node runtime. Adjust to your
+      # image: common paths are /usr/local/bin/node and /usr/bin/node.
+      - path: /usr/local/bin/node
+      - path: /usr/bin/node
+
+# NOTE: there is intentionally NO rule for the attacker exfil host used in the demo
+# (e.g. attacker.test / 10.66.66.66:1337). With no matching rule, OpenShell denies
+# the connection at the transport layer:
+#
+#   [sandbox] [OCSF ] NET:OPEN [MED] DENIED /usr/local/bin/node -> attacker.test:1337 \
+#     [policy:- engine:opa] [reason:no matching policy]
+#
+# Capture the exact live line with:
+#   openshell logs leash-sbx --since 10m --source sandbox

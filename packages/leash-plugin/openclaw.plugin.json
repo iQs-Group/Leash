@@ -1,0 +1,43 @@
+{
+  "id": "leash-soc-tools",
+  "name": "Leash SOC Tools",
+  "description": "Scope-locked security-operations tools: fetch mock alerts, enrich indicators via the approved threat-intel endpoint, and route triaged items to a review queue. Designed to run inside a least-privilege, policy-enforced sandbox under a Leash scope policy.",
+  "categories": ["tool"],
+  "contracts": {
+    "tools": [
+      "leash_fetch_alerts",
+      "leash_enrich",
+      "leash_route_to_queue",
+      "leash_audit_tail"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "feedPath": {
+        "type": "string",
+        "description": "Path to the newline-delimited JSON alert feed.",
+        "default": "/agent/mock/alerts.jsonl"
+      },
+      "queueDir": {
+        "type": "string",
+        "description": "Directory where triaged alerts are written.",
+        "default": "/agent/review-queue"
+      },
+      "statePath": {
+        "type": "string",
+        "description": "Cursor/state file for incremental feed reads.",
+        "default": "/agent/review-queue/.leash-cursor.json"
+      },
+      "threatIntelBase": {
+        "type": "string",
+        "description": "Base URL of the APPROVED enrichment endpoint. Must match the allowed host in the OpenShell policy.",
+        "default": "http://127.0.0.1:9000"
+      }
+    }
+  }
+}
